@@ -63,6 +63,23 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollObserver.observe(el);
     });
 
+    // Accordion Services
+    const accordionCards = document.querySelectorAll('.accordion-card');
+    accordionCards.forEach(card => {
+        const header = card.querySelector('.accordion-header');
+        header.addEventListener('click', () => {
+            const isActive = card.classList.contains('active');
+            
+            // Close all
+            accordionCards.forEach(c => c.classList.remove('active'));
+            
+            // Open clicked if it wasn't already active
+            if (!isActive) {
+                card.classList.add('active');
+            }
+        });
+    });
+
     // Form submission handling (prevent default for demo)
     const form = document.getElementById('contactForm');
     if (form) {
