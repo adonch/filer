@@ -109,7 +109,7 @@ ul {
 
 .section-subtitle {
     display: block;
-    color: white;
+    color: var(--color-accent);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -446,13 +446,14 @@ ul {
 }
 
 .accordion-body ul li::before {
-    content: "•";
-    color: var(--color-accent);
+    content: "";
     position: absolute;
     left: 0;
-    font-size: 1.5rem;
-    line-height: 1;
-    top: -4px;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
 }
 
 .service-link {
@@ -606,6 +607,7 @@ ul {
     display: flex;
     gap: 1.5rem;
     margin-bottom: 2rem;
+    align-items: center;
 }
 
 .contact-icon {
@@ -717,6 +719,7 @@ ul {
     display: flex;
     gap: 1rem;
     margin-bottom: 1rem;
+    align-items: center;
 }
 
 .footer-contact i {
