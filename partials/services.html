@@ -1,0 +1,27 @@
+<section class="services section bg-light" id="services">
+    <div class="container">
+        <div class="section-header fade-in-up">
+            <span class="section-subtitle">{{services.subtitle}}</span>
+            <h2 class="section-title">{{services.title}}</h2>
+        </div>
+        <div class="services-grid">
+            {{#each services}}
+            <div class="service-card accordion-card fade-in-up {{this.delayClass}}">
+                <div class="accordion-header">
+                    <div class="service-icon"><i class="fa-solid {{this.icon}}"></i></div>
+                    <h3>{{this.title}}</h3>
+                    <div class="accordion-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                </div>
+                <div class="accordion-body">
+                    <ul>
+                        {{#each this.list}}
+                        <li>{{this}}</li>
+                        {{/each}}
+                    </ul>
+                    <a href="#contact" class="service-link">{{../services.order}} <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</section>

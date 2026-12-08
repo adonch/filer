@@ -1,0 +1,24 @@
+<header class="header" id="header">
+    <div class="container header-container">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-scale-balanced"></i></span>
+            <span class="logo-text">{{brand}}</span>
+        </a>
+        <nav class="nav" aria-label="{{nav.label}}">
+            <ul class="nav-list">
+                <li><a href="#about" class="nav-link">{{nav.about}}</a></li>
+                <li><a href="#services" class="nav-link">{{nav.services}}</a></li>
+                <li><a href="#advantages" class="nav-link">{{nav.advantages}}</a></li>
+                <li><a href="#contact" class="nav-link">{{nav.contact}}</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            {{> lang-switcher}}
+            <a href="tel:{{site.phoneHref}}" class="phone-link"><i class="fa-solid fa-phone"></i> {{site.phone}}</a>
+            <a href="#contact" class="btn btn-primary">{{nav.book}}</a>
+            <button class="mobile-toggle" aria-label="{{nav.openMenu}}" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>

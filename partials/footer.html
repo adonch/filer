@@ -1,0 +1,37 @@
+<footer class="footer">
+    <div class="container footer-container">
+        <div class="footer-col">
+            <a href="#" class="logo footer-logo">
+                <span class="logo-icon"><i class="fa-solid fa-scale-balanced"></i></span>
+                <span class="logo-text">{{brand}}</span>
+            </a>
+            <p class="footer-desc">{{footer.desc}}</p>
+        </div>
+        <div class="footer-col">
+            <h4 class="footer-title">{{footer.navTitle}}</h4>
+            <ul class="footer-links">
+                <li><a href="#home">{{footer.home}}</a></li>
+                <li><a href="#about">{{nav.about}}</a></li>
+                <li><a href="#services">{{nav.services}}</a></li>
+                <li><a href="#advantages">{{nav.advantages}}</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4 class="footer-title">{{footer.servicesTitle}}</h4>
+            <ul class="footer-links">
+                {{#each footer.serviceLinks}}
+                <li><a href="#services">{{this}}</a></li>
+                {{/each}}
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4 class="footer-title">{{footer.contactsTitle}}</h4>
+            <p class="footer-contact"><i class="fa-solid fa-location-dot"></i> {{address}}</p>
+            <p class="footer-contact"><i class="fa-solid fa-phone"></i> <a href="tel:{{site.phoneHref}}">{{site.phone}}</a></p>
+            <p class="footer-contact"><i class="fa-solid fa-envelope"></i> <a href="mailto:{{site.email}}">{{site.email}}</a></p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; 2026 {{brand}} {{notaryName}}. {{footer.rights}}</p>
+    </div>
+</footer>

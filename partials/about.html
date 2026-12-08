@@ -1,0 +1,27 @@
+<section class="about section" id="about">
+    <div class="container about-container">
+        <div class="about-image fade-in-up">
+            <div class="image-placeholder">
+                <picture>
+                    <source srcset="/assets/about_legal.webp" type="image/webp">
+                    <img src="/assets/about_legal.jpg" alt="{{about.imageAlt}}" width="500" height="625" loading="lazy">
+                </picture>
+                <div class="experience-badge">
+                    <span class="number">{{about.yearsNumber}}</span>
+                    <span class="text">{{{about.yearsHtml}}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="about-content fade-in-up">
+            <span class="section-subtitle">{{about.subtitle}}</span>
+            <h2 class="section-title">{{about.title}}</h2>
+            <p>{{about.p1}}</p>
+            <p>{{about.p2}}</p>
+            <ul class="about-list">
+                {{#each about.list}}
+                <li><i class="fa-solid fa-check"></i> {{this}}</li>
+                {{/each}}
+            </ul>
+        </div>
+    </div>
+</section>

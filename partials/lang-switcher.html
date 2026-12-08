@@ -1,0 +1,5 @@
+<div class="lang-switcher" aria-label="{{nav.langLabel}}">
+    {{#each availableLangs}}
+    <a href="{{this.path}}" class="{{#if this.isActive}}active{{/if}}" aria-current="{{#if this.isActive}}page{{else}}false{{/if}}">{{this.label}}</a>
+    {{/each}}
+</div>

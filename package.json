@@ -1,0 +1,25 @@
+{
+  "name": "notary-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+    "dev": "concurrently -k -n vite,api \"vite\" \"node --env-file-if-exists=.env --watch server/index.js\"",
+    "optimize-images": "node scripts/optimize-images.js",
+    "build": "node scripts/optimize-images.js && vite build",
+    "start": "node --env-file-if-exists=.env server/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "sharp": "^0.35.5",
+    "vite": "^8.3.5",
+    "vite-plugin-handlebars": "^2.0.3"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1"
+  }
+}

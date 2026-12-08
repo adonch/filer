@@ -1,0 +1,124 @@
+.service-card {
+    background: #fff;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    gap: 1.5rem;
+    border: 1px solid var(--color-border);
+}
+
+.service-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
+}
+
+.accordion-card {
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+}
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    width: 100%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.accordion-header:hover {
+    background-color: var(--color-bg-alt);
+    border-radius: var(--border-radius-lg);
+}
+
+.accordion-card.active .accordion-header {
+    background-color: var(--color-bg-alt);
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.service-icon {
+    font-size: 2rem;
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.accordion-header h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+    flex-grow: 1;
+}
+
+.accordion-icon {
+    font-size: 1.25rem;
+    color: var(--color-accent);
+    transition: transform 0.3s ease;
+}
+
+.accordion-card.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    padding: 0 2rem;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+.accordion-card.active .accordion-body {
+    padding: 1.5rem 2rem 2.5rem;
+    max-height: 600px;
+    opacity: 1;
+    background-color: #fff;
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+}
+
+.accordion-body ul {
+    list-style-type: none;
+    margin-bottom: 1.5rem;
+}
+
+.accordion-body ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-heading);
+    font-size: 0.95rem;
+}
+
+.accordion-body ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+.service-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.service-link i {
+    transition: var(--transition);
+}
+
+.service-link:hover {
+    color: var(--color-accent);
+}
+
+.service-link:hover i {
+    transform: translateX(5px);
+}

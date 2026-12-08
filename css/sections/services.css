@@ -1,0 +1,6 @@
+/* Картки послуг та акордеон — у components/accordion.css */
+.services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}

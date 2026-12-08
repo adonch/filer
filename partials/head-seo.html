@@ -1,0 +1,84 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<link rel="canonical" href="{{canonicalUrl}}">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonicalUrl}}">
+<meta property="og:title" content="{{meta.ogTitle}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:site_name" content="{{meta.siteName}}">
+<meta property="og:image" content="{{site.siteUrl}}/og-image.jpg">
+<meta property="og:locale" content="{{ogLocale}}">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_UA">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.ogTitle}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<meta name="twitter:image" content="{{site.siteUrl}}/og-image.jpg">
+
+<!-- Google Search Console verification -->
+{{#if site.googleSiteVerification}}
+<meta name="google-site-verification" content="{{site.googleSiteVerification}}">
+{{/if}}
+
+<!-- Favicons & Icons -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Hreflang Tags (Багатомовність для пошукових систем) -->
+<link rel="alternate" hreflang="uk-UA" href="{{site.siteUrl}}/">
+<link rel="alternate" hreflang="en" href="{{site.siteUrl}}/en/">
+<link rel="alternate" hreflang="ru-UA" href="{{site.siteUrl}}/ru/">
+<link rel="alternate" hreflang="x-default" href="{{site.siteUrl}}/">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- FontAwesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Main Stylesheet -->
+<link rel="stylesheet" href="/css/main.css">
+
+<!-- Structured Data: Notary (Schema.org / JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Notary",
+  "name": "{{meta.siteName}} - {{notaryName}}",
+  "image": "{{site.siteUrl}}/og-image.jpg",
+  "url": "{{canonicalUrl}}",
+  "telephone": "{{site.phone}}",
+  "email": "{{site.email}}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "просп. Берестейський, 16",
+    "addressLocality": "Київ",
+    "postalCode": "01135",
+    "addressCountry": "UA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 50.4485,
+    "longitude": 30.4828
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
+  "knowsLanguage": ["uk", "en", "ru"]
+}
+</script>

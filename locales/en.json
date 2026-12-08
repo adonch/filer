@@ -1,0 +1,102 @@
+{
+  "lang": "en",
+  "ogLocale": "en_US",
+  "switchLabel": "EN",
+  "brand": "NOTARY",
+  "notaryName": "Oksana Shchadko",
+  "mapQuery": "Нотаріус Київ | Щадко Оксана Іларіївна",
+  "meta": {
+    "title": "Notary Oksana Shchadko in Kyiv — powers of attorney, inheritance, real estate",
+    "description": "Private notary Oksana Shchadko, Kyiv, 16 Beresteiskyi Ave. Powers of attorney, property purchase agreements, inheritance, certified copies. ⚡️ Fast and confidential ✅ Book online",
+    "ogTitle": "Notary Oksana Shchadko in Kyiv — professional notarial services",
+    "siteName": "Notary Kyiv"
+  },
+  "address": "16 Beresteiskyi Ave, Kyiv, 01135, Ukraine",
+  "nav": {
+    "label": "Main navigation",
+    "about": "About",
+    "services": "Services",
+    "advantages": "Advantages",
+    "contact": "Contacts",
+    "book": "Book a visit",
+    "openMenu": "Open menu",
+    "langLabel": "Site language"
+  },
+  "hero": {
+    "subtitle": "Your reliable partner",
+    "titleHtml": "Professional <br><span>notarial services</span>",
+    "description": "We ensure legality, reliability and full confidentiality when you execute your documents. Many years of experience and an individual approach.",
+    "ctaConsult": "Get a consultation",
+    "ctaServices": "Our services"
+  },
+  "advantages": {
+    "subtitle": "Why choose us",
+    "title": "A guarantee of safety and quality",
+    "items": [
+      { "title": "Reliability and Legality", "text": "Full compliance with current legislation. Every document undergoes a thorough legal review." },
+      { "title": "Confidentiality", "text": "Notarial secrecy is our priority. We guarantee the safekeeping of all information entrusted to us." },
+      { "title": "Efficiency", "text": "We value your time. Fast and professional document processing without unnecessary delays." }
+    ]
+  },
+  "services": {
+    "subtitle": "Areas of practice",
+    "title": "Our notarial services",
+    "order": "Order a service",
+    "items": [
+      { "title": "Powers of attorney", "list": ["Power of attorney to dispose of property", "Power of attorney to represent interests", "Power of attorney to drive a vehicle", "Power of attorney to manage a bank account", "General power of attorney"] },
+      { "title": "Real estate", "list": ["Apartment/house purchase agreement", "Land plot purchase agreement", "Gift agreement", "Exchange agreement", "Property lease agreement", "Mortgage agreement"] },
+      { "title": "Inheritance", "list": ["Drawing up a will", "Opening an inheritance case", "Issuing a certificate of inheritance rights", "Protection of inherited property", "Inheritance division agreement"] },
+      { "title": "Corporate services", "list": ["Certification of charters (founding documents)", "Certification of founders' meeting minutes", "Corporate rights purchase agreements", "Certification of signatures on bank cards"] },
+      { "title": "Document certification", "list": ["Certification of copies of documents", "Certification of signatures on applications", "Certification of a translator's signature", "Certification of translation accuracy", "Certification of a person's presence at a certain place"] },
+      { "title": "Family matters", "list": ["Prenuptial agreement", "Agreement on division of spousal property", "Child support agreement", "Consent for a child to travel abroad", "Agreement on a child's place of residence"] }
+    ]
+  },
+  "about": {
+    "subtitle": "About us",
+    "title": "We protect your legal security",
+    "imageAlt": "Legal services",
+    "yearsNumber": "25+",
+    "yearsHtml": "years of<br>experience",
+    "p1": "We provide a full range of notarial services for individuals and legal entities. Our main goal is to make complex legal procedures simple and clear for you.",
+    "p2": "When you come to us, you can be sure that your documents will be executed in compliance with all legal requirements, and your rights and interests will be reliably protected.",
+    "list": ["Individual approach to every case", "Comfortable office in a convenient location", "Appointments available in advance"]
+  },
+  "contact": {
+    "subtitle": "Get in touch",
+    "title": "Request a consultation",
+    "lead": "Fill in the form and we will contact you shortly to arrange the details of your visit.",
+    "addressTitle": "Address",
+    "phoneTitle": "Phone",
+    "emailTitle": "Email",
+    "hoursTitle": "Working hours",
+    "hoursHtml": "Mon-Fri: 09:00 - 18:00<br>Sat, Sun: Closed",
+    "mapTitle": "Office location on the map"
+  },
+  "form": {
+    "name": "Your name",
+    "namePlaceholder": "John Smith",
+    "phone": "Phone number",
+    "service": "Service you are interested in",
+    "choose": "Choose a service",
+    "other": "Other",
+    "message": "Message (optional)",
+    "messagePlaceholder": "Briefly describe your question...",
+    "consent": "I agree to the processing of my personal data",
+    "privacySummary": "Privacy policy",
+    "privacyText": "The data you provide (name, phone, your question) is used solely to contact you regarding a consultation and is not shared with third parties. You may ask us to delete your data using the contacts on this site.",
+    "submit": "Send request",
+    "sending": "Sending...",
+    "sent": "Request sent!",
+    "errorShort": "Error",
+    "error": "Could not send the request. Please try again or call us."
+  },
+  "footer": {
+    "desc": "Professional notarial services. A guarantee of legality and confidentiality of your documents.",
+    "navTitle": "Navigation",
+    "home": "Home",
+    "servicesTitle": "Services",
+    "serviceLinks": ["Powers of attorney", "Real estate agreements", "Inheritance", "Certified copies"],
+    "contactsTitle": "Contacts",
+    "rights": "All rights reserved."
+  }
+}

@@ -1,0 +1,105 @@
+<section class="contact section" id="contact">
+    <div class="container">
+        <div class="contact-wrapper">
+            <div class="contact-info fade-in-up">
+                <span class="section-subtitle">{{contact.subtitle}}</span>
+                <h2 class="section-title">{{contact.title}}</h2>
+                <p>{{contact.lead}}</p>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4>{{contact.addressTitle}}</h4>
+                            <p>{{address}}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4>{{contact.phoneTitle}}</h4>
+                            <p><a href="tel:{{site.phoneHref}}">{{site.phone}}</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>{{contact.emailTitle}}</h4>
+                            <p><a href="mailto:{{site.email}}">{{site.email}}</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h4>{{contact.hoursTitle}}</h4>
+                            <p>{{{contact.hoursHtml}}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper fade-in-up delay-2">
+                <form class="contact-form" id="contactForm"
+                    data-msg-sending="{{form.sending}}"
+                    data-msg-sent="{{form.sent}}"
+                    data-msg-error="{{form.error}}"
+                    data-msg-error-short="{{form.errorShort}}">
+
+                    <!-- Honeypot поле проти спам-ботів -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="formWebsite">Вебсайт (не заповнюйте):</label>
+                        <input type="text" id="formWebsite" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">{{form.name}} *</label>
+                        <input type="text" id="name" name="name" required placeholder="{{form.namePlaceholder}}">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">{{form.phone}} *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+38 (000) 000-00-00">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">{{form.service}}</label>
+                        <select id="service" name="service">
+                            <option value="" disabled selected>{{form.choose}}</option>
+                            {{#each formServiceOptions}}
+                            <option value="{{this.value}}">{{this.label}}</option>
+                            {{/each}}
+                            <option value="other">{{form.other}}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">{{form.message}}</label>
+                        <textarea id="message" name="message" rows="4" placeholder="{{form.messagePlaceholder}}"></textarea>
+                    </div>
+
+                    <!-- Згода на обробку персональних даних -->
+                    <div class="form-group form-consent">
+                        <label for="consent">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <span>{{form.consent}} *</span>
+                        </label>
+                        <details class="privacy-details">
+                            <summary>{{form.privacySummary}}</summary>
+                            <p>{{form.privacyText}}</p>
+                        </details>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">{{form.submit}}</button>
+                    <div class="form-status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="map-container fade-in-up">
+            <iframe
+                title="{{contact.mapTitle}}"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q={{mapQuery}}&t=&z=15&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+        </div>
+    </div>
+</section>
