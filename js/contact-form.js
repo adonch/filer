@@ -43,26 +43,33 @@ export function initContactForm(pageStartedAt = Date.now()) {
         btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>&nbsp;${msg.msgSending}`;
 
         try {
-            const response = await fetch('/api/lead', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: data.get('name'),
-                    phone,
-                    service: select.value,
-                    serviceLabel: select.selectedIndex > 0 ? (select.selectedOptions[0]?.textContent ?? '') : '',
-                    contactMethod: data.get('contactMethod') || 'call',
-                    message: data.get('message'),
-                    source: 'contact_form',
-                    consent: form.elements.consent.checked,
-                    website: data.get('website'),
-                    startedAt: pageStartedAt,
-                    lang: document.documentElement.lang,
-                }),
-            });
+            const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true'
+                || window.location.hostname.endsWith('.github.io');
 
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.ok) throw new Error(result.error || 'request failed');
+            if (isDemoMode) {
+                await new Promise((resolve) => setTimeout(resolve, 600));
+            } else {
+                const response = await fetch('/api/lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: data.get('name'),
+                        phone,
+                        service: select.value,
+                        serviceLabel: select.selectedIndex > 0 ? (select.selectedOptions[0]?.textContent ?? '') : '',
+                        contactMethod: data.get('contactMethod') || 'call',
+                        message: data.get('message'),
+                        source: 'contact_form',
+                        consent: form.elements.consent.checked,
+                        website: data.get('website'),
+                        startedAt: pageStartedAt,
+                        lang: document.documentElement.lang,
+                    }),
+                });
+
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.ok) throw new Error(result.error || 'request failed');
+            }
 
             btn.className = 'btn btn-success btn-block';
             btn.innerHTML = `<i class="fa-solid fa-check"></i>&nbsp;${msg.msgSent}`;

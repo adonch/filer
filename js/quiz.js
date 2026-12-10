@@ -121,28 +121,35 @@ export function initQuiz(pageStartedAt = Date.now()) {
             }
 
             try {
-                const response = await fetch('/api/lead', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: formData.get('name'),
-                        phone,
-                        service: state.service,
-                        serviceLabel: state.serviceLabel,
-                        contactMethod: formData.get('contactMethod') || 'telegram',
-                        clientType: state.clientType,
-                        urgency: state.urgency,
-                        source: 'quiz',
-                        consent: quizForm.elements.consent.checked,
-                        website: formData.get('website'),
-                        startedAt: pageStartedAt,
-                        lang: document.documentElement.lang,
-                    }),
-                });
+                const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true'
+                    || window.location.hostname.endsWith('.github.io');
 
-                const result = await response.json().catch(() => ({}));
-                if (!response.ok || !result.ok) {
-                    throw new Error(result.error || 'Quiz submit failed');
+                if (isDemoMode) {
+                    await new Promise((resolve) => setTimeout(resolve, 600));
+                } else {
+                    const response = await fetch('/api/lead', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: formData.get('name'),
+                            phone,
+                            service: state.service,
+                            serviceLabel: state.serviceLabel,
+                            contactMethod: formData.get('contactMethod') || 'telegram',
+                            clientType: state.clientType,
+                            urgency: state.urgency,
+                            source: 'quiz',
+                            consent: quizForm.elements.consent.checked,
+                            website: formData.get('website'),
+                            startedAt: pageStartedAt,
+                            lang: document.documentElement.lang,
+                        }),
+                    });
+
+                    const result = await response.json().catch(() => ({}));
+                    if (!response.ok || !result.ok) {
+                        throw new Error(result.error || 'Quiz submit failed');
+                    }
                 }
 
                 goToStep('success');

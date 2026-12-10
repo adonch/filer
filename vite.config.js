@@ -4,6 +4,10 @@ import { defineConfig } from 'vite';
 import handlebars from 'vite-plugin-handlebars';
 import siteConfig from './site.config.js';
 
+const rawBase = process.env.VITE_BASE_PATH || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const basePrefix = base.replace(/\/$/, '');
+
 const locales = {
     uk: JSON.parse(fs.readFileSync(resolve(__dirname, 'locales/uk.json'), 'utf-8')),
     en: JSON.parse(fs.readFileSync(resolve(__dirname, 'locales/en.json'), 'utf-8')),
@@ -29,7 +33,7 @@ function getPageContext(pagePath) {
         return {
             code,
             label: targetLocale.switchLabel,
-            path: item.path,
+            path: `${basePrefix}${item.path}`,
             isActive: code === lang,
         };
     });
@@ -98,10 +102,12 @@ function getPageContext(pagePath) {
         processSteps,
         formServiceOptions,
         faqSchemaJson,
+        base,
     };
 }
 
 export default defineConfig({
+    base,
     plugins: [
         handlebars({
             partialDirectory: resolve(__dirname, 'partials'),
