@@ -1,16 +1,23 @@
-const RESET_DELAY_MS = 3000;
+const RESET_DELAY_MS = 3500;
 
-export function initContactForm() {
+function isPhoneValid(phone) {
+    const digits = String(phone || '').replace(/\D/g, '');
+    return digits.length >= 9;
+}
+
+export function initContactForm(pageStartedAt = Date.now()) {
     const form = document.getElementById('contactForm');
     if (!form) return;
 
     const btn = form.querySelector('button[type="submit"]');
     const status = form.querySelector('.form-status');
-    const msg = form.dataset; // тексти повідомлень приходять з локалі (data-msg-*)
+    const msg = form.dataset;
     const originalHtml = btn.innerHTML;
-    const startedAt = Date.now(); // для антиспам-перевірки часу заповнення
 
-    const setStatus = (text) => { status.textContent = text; };
+    const setStatus = (text, isSuccess = false) => {
+        status.textContent = text;
+        status.classList.toggle('is-success', isSuccess);
+    };
 
     const resetButton = () => {
         btn.innerHTML = originalHtml;
@@ -23,8 +30,15 @@ export function initContactForm() {
         setStatus('');
 
         const data = new FormData(form);
-        const select = form.elements.service;
+        const phone = String(data.get('phone') || '');
 
+        if (!isPhoneValid(phone)) {
+            setStatus(msg.msgPhoneError || msg.msgError);
+            form.elements.phone?.focus();
+            return;
+        }
+
+        const select = form.elements.service;
         btn.disabled = true;
         btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>&nbsp;${msg.msgSending}`;
 
@@ -34,21 +48,27 @@ export function initContactForm() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     name: data.get('name'),
-                    phone: data.get('phone'),
+                    phone,
                     service: select.value,
-                    serviceLabel: select.selectedOptions[0]?.textContent ?? '',
+                    serviceLabel: select.selectedIndex > 0 ? (select.selectedOptions[0]?.textContent ?? '') : '',
+                    contactMethod: data.get('contactMethod') || 'call',
                     message: data.get('message'),
+                    source: 'contact_form',
                     consent: form.elements.consent.checked,
-                    website: data.get('website'), // honeypot
-                    startedAt,
+                    website: data.get('website'),
+                    startedAt: pageStartedAt,
                     lang: document.documentElement.lang,
                 }),
             });
+
             const result = await response.json().catch(() => ({}));
             if (!response.ok || !result.ok) throw new Error(result.error || 'request failed');
 
             btn.className = 'btn btn-success btn-block';
             btn.innerHTML = `<i class="fa-solid fa-check"></i>&nbsp;${msg.msgSent}`;
+            if (msg.msgSentDesc) {
+                setStatus(msg.msgSentDesc, true);
+            }
             form.reset();
             setTimeout(resetButton, RESET_DELAY_MS);
         } catch {

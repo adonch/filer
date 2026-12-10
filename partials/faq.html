@@ -1,0 +1,45 @@
+<section class="faq section" id="faq">
+    <div class="container">
+        <div class="faq-layout">
+            <div class="faq-sidebar fade-in-up">
+                <span class="section-subtitle">{{faq.subtitle}}</span>
+                <h2 class="section-title">{{faq.title}}</h2>
+                <p class="faq-lead">{{faq.lead}}</p>
+
+                <div class="faq-ask-card">
+                    <h4>{{faq.askBoxTitle}}</h4>
+                    <p>{{faq.askBoxText}}</p>
+                    <div class="faq-ask-actions">
+                        <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" class="messenger-chip messenger-tg">
+                            <i class="fa-brands fa-telegram"></i> Telegram
+                        </a>
+                        <a href="{{site.messengers.viber}}" class="messenger-chip messenger-vb">
+                            <i class="fa-brands fa-viber"></i> Viber
+                        </a>
+                        <a href="tel:{{site.phoneHref}}" class="messenger-chip messenger-call">
+                            <i class="fa-solid fa-phone"></i> {{site.phone}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-list fade-in-up delay-1">
+                {{#each faq.items}}
+                <div class="faq-item {{#if @first}}active{{/if}}">
+                    <button type="button" class="faq-question" aria-expanded="{{#if @first}}true{{else}}false{{/if}}">
+                        <span>{{this.q}}</span>
+                        <span class="faq-toggle-icon" aria-hidden="true">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>{{this.a}}</p>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+</section>

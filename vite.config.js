@@ -38,14 +38,22 @@ function getPageContext(pagePath) {
     const advantages = t.advantages.items.map((item, idx) => ({
         ...item,
         icon: siteConfig.advantageIcons[idx] || 'fa-shield-halved',
-        delayClass: `delay-${idx + 1}`,
+        delayClass: idx === 0 ? '' : `delay-${Math.min(idx, 3)}`,
     }));
 
-    // Підготовка послуг (додаємо іконки та затримки)
+    // Підготовка послуг (додаємо ключі, іконки та затримки)
     const services = t.services.items.map((item, idx) => ({
         ...item,
+        key: siteConfig.serviceKeys[idx] || 'other',
         icon: siteConfig.serviceIcons[idx] || 'fa-file-signature',
-        delayClass: idx % 3 === 0 ? '' : `delay-${idx % 3}`,
+        delayClass: idx % 2 === 0 ? '' : 'delay-1',
+    }));
+
+    // Кроки процесу оформлення
+    const processSteps = (t.process?.steps || []).map((step, idx) => ({
+        ...step,
+        stepNum: String(idx + 1).padStart(2, '0'),
+        delayClass: idx === 0 ? '' : `delay-${Math.min(idx, 3)}`,
     }));
 
     // Опції для форми
@@ -53,6 +61,22 @@ function getPageContext(pagePath) {
         value: siteConfig.serviceKeys[idx] || `service_${idx}`,
         label: item.title,
     }));
+
+    // JSON-LD для FAQ
+    const faqSchemaJson = t.faq?.items
+        ? JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: t.faq.items.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: item.a,
+                },
+            })),
+        })
+        : '';
 
     // Поточна адреса сторінки
     const currentCanonicalUrl = `${siteConfig.siteUrl}${langRule.path === '/' ? '' : langRule.path}`;
@@ -65,7 +89,9 @@ function getPageContext(pagePath) {
         availableLangs,
         advantages,
         services,
+        processSteps,
         formServiceOptions,
+        faqSchemaJson,
     };
 }
 

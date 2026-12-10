@@ -1,14 +1,92 @@
 <section class="hero" id="home">
-    <div class="hero-bg"></div>
-    <div class="container hero-container">
-        <div class="hero-content fade-in-up">
-            <span class="subtitle">{{hero.subtitle}}</span>
-            <h1 class="title">{{{hero.titleHtml}}}</h1>
-            <p class="description">{{hero.description}}</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary btn-large">{{hero.ctaConsult}}</a>
-                <a href="#services" class="btn btn-outline btn-large">{{hero.ctaServices}}</a>
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content fade-in-up visible">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    <span>{{notaryStatus}}</span>
+                </div>
+
+                <h1 class="hero-title">{{{hero.titleHtml}}}</h1>
+
+                <div class="hero-identity">
+                    <div class="hero-notary-name">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <strong>{{notaryName}}</strong>
+                    </div>
+                    <div class="hero-address-pill">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>{{metroHint}}</span>
+                    </div>
+                </div>
+
+                <p class="hero-description">{{hero.description}}</p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary btn-large">
+                        <span>{{hero.ctaBook}}</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#quiz" class="btn btn-bronze-outline btn-large">
+                        <span>{{hero.ctaQuiz}}</span>
+                        <span class="btn-badge">{{hero.ctaQuizMeta}}</span>
+                    </a>
+                </div>
+
+                <div class="hero-messengers">
+                    <span class="hero-messengers-label">{{hero.messengerPrompt}}</span>
+                    <div class="hero-messengers-links">
+                        <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" class="messenger-chip messenger-tg" aria-label="Telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Telegram</span>
+                        </a>
+                        <a href="{{site.messengers.viber}}" class="messenger-chip messenger-vb" aria-label="Viber">
+                            <i class="fa-brands fa-viber"></i>
+                            <span>Viber</span>
+                        </a>
+                        <a href="{{site.messengers.whatsapp}}" target="_blank" rel="noopener noreferrer" class="messenger-chip messenger-wa" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
             </div>
+
+            <div class="hero-visual fade-in-up delay-1 visible">
+                <div class="hero-frame">
+                    <div class="hero-image-box">
+                        <picture>
+                            <source srcset="/assets/themis.webp" type="image/webp">
+                            <img src="/assets/themis.jpg" alt="{{hero.imageAlt}}" width="600" height="720" fetchpriority="high">
+                        </picture>
+                    </div>
+
+                    <div class="hero-float-card hero-float-years">
+                        <span class="float-num">{{hero.badgeYearsNum}}</span>
+                        <span class="float-text">{{hero.badgeYearsText}}</span>
+                    </div>
+
+                    <div class="hero-float-card hero-float-speed">
+                        <div class="float-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <strong class="float-title">{{hero.badgeSpeedTitle}}</strong>
+                            <span class="float-sub">{{hero.badgeSpeedText}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-trust-bar fade-in-up delay-2 visible">
+            {{#each hero.trustBar}}
+            <div class="trust-item">
+                <div class="trust-icon"><i class="fa-solid {{this.icon}}"></i></div>
+                <div>
+                    <strong>{{this.title}}</strong>
+                    <span>{{this.text}}</span>
+                </div>
+            </div>
+            {{/each}}
         </div>
     </div>
 </section>

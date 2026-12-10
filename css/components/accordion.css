@@ -1,124 +1,82 @@
-.service-card {
-    background: #fff;
-    border-radius: var(--border-radius-lg);
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
+/* Smooth Grid Accordion for FAQ */
+.faq-list {
     display: flex;
-    gap: 1.5rem;
-    border: 1px solid var(--color-border);
-}
-
-.service-card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-5px);
-}
-
-.accordion-card {
     flex-direction: column;
-    padding: 0;
-    gap: 0;
+    gap: 1rem;
 }
 
-.accordion-header {
+.faq-item {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.faq-item.active {
+    border-color: rgba(var(--color-bronze-rgb), 0.65);
+    box-shadow: var(--shadow-md);
+}
+
+.faq-question {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 1.35rem 1.5rem;
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    padding: 2rem;
-    width: 100%;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
     cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--color-heading);
     transition: var(--transition);
 }
 
-.accordion-header:hover {
-    background-color: var(--color-bg-alt);
-    border-radius: var(--border-radius-lg);
+.faq-question:hover {
+    color: var(--color-burgundy);
 }
 
-.accordion-card.active .accordion-header {
-    background-color: var(--color-bg-alt);
-    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
-}
-
-.service-icon {
-    font-size: 2rem;
-    color: var(--color-accent);
-    flex-shrink: 0;
-}
-
-.accordion-header h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0;
-    flex-grow: 1;
-}
-
-.accordion-icon {
-    font-size: 1.25rem;
-    color: var(--color-accent);
-    transition: transform 0.3s ease;
-}
-
-.accordion-card.active .accordion-icon {
-    transform: rotate(180deg);
-}
-
-.accordion-body {
-    padding: 0 2rem;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: all 0.3s ease-in-out;
-}
-
-.accordion-card.active .accordion-body {
-    padding: 1.5rem 2rem 2.5rem;
-    max-height: 600px;
-    opacity: 1;
-    background-color: #fff;
-    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
-}
-
-.accordion-body ul {
-    list-style-type: none;
-    margin-bottom: 1.5rem;
-}
-
-.accordion-body ul li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--color-heading);
-    font-size: 0.95rem;
-}
-
-.accordion-body ul li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55rem;
-    width: 6px;
-    height: 6px;
+.faq-toggle-icon {
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background-color: var(--color-accent);
-}
-
-.service-link {
-    color: var(--color-primary);
-    font-weight: 600;
+    background-color: var(--color-bg-cashmere);
+    color: var(--color-burgundy);
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    margin-top: 0.5rem;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
-.service-link i {
-    transition: var(--transition);
+.faq-item.active .faq-toggle-icon {
+    background-color: var(--color-burgundy);
+    color: #fff;
+    transform: rotate(45deg);
 }
 
-.service-link:hover {
-    color: var(--color-accent);
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.service-link:hover i {
-    transform: translateX(5px);
+.faq-item.active .faq-answer {
+    grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+    overflow: hidden;
+}
+
+.faq-answer-inner p {
+    padding: 0 1.5rem 1.4rem;
+    color: var(--color-text);
+    font-size: 0.96rem;
+    line-height: 1.65;
 }

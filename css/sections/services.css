@@ -1,6 +1,142 @@
-/* Картки послуг та акордеон — у components/accordion.css */
-.services-grid {
+.services-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+}
+
+.service-bento-card {
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.service-bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(var(--color-bronze-rgb), 0.65);
+}
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.service-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background-color: rgba(var(--color-burgundy-rgb), 0.08);
+    color: var(--color-burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    transition: var(--transition);
+}
+
+.service-bento-card:hover .service-icon-box {
+    background-color: var(--color-burgundy);
+    color: #fff;
+}
+
+.service-duration-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-bronze);
+    background-color: rgba(var(--color-bronze-rgb), 0.12);
+    border: 1px solid rgba(var(--color-bronze-rgb), 0.28);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+}
+
+.service-card-title {
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
+}
+
+.service-card-summary {
+    font-size: 0.94rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.25rem;
+}
+
+.service-items-list {
+    margin-bottom: 1.35rem;
+    flex-grow: 1;
+}
+
+.service-items-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.93rem;
+    color: var(--color-heading);
+}
+
+.service-items-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-bronze);
+}
+
+.service-docs-hint {
+    background-color: var(--color-bg);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--border-radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.35rem;
+}
+
+.docs-hint-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-burgundy);
+    margin-bottom: 0.3rem;
+}
+
+.service-docs-hint p {
+    font-size: 0.84rem;
+    color: var(--color-text);
+    line-height: 1.45;
+}
+
+.service-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+@media (max-width: 900px) {
+    .services-bento-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .service-bento-card {
+        padding: 1.5rem;
+    }
+
+    .service-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }

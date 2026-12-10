@@ -1,26 +1,45 @@
-<section class="services section bg-light" id="services">
+<section class="services section" id="services">
     <div class="container">
         <div class="section-header fade-in-up">
             <span class="section-subtitle">{{services.subtitle}}</span>
             <h2 class="section-title">{{services.title}}</h2>
+            <p class="section-lead">{{services.lead}}</p>
         </div>
-        <div class="services-grid">
+
+        <div class="services-bento-grid">
             {{#each services}}
-            <div class="service-card accordion-card fade-in-up {{this.delayClass}}">
-                <div class="accordion-header">
-                    <div class="service-icon"><i class="fa-solid {{this.icon}}"></i></div>
-                    <h3>{{this.title}}</h3>
-                    <div class="accordion-icon"><i class="fa-solid fa-chevron-down"></i></div>
+            <article class="service-bento-card fade-in-up {{this.delayClass}}" data-service-card="{{this.key}}">
+                <div class="service-card-top">
+                    <div class="service-icon-box">
+                        <i class="fa-solid {{this.icon}}"></i>
+                    </div>
+                    <span class="service-duration-badge">{{this.badge}}</span>
                 </div>
-                <div class="accordion-body">
-                    <ul>
-                        {{#each this.list}}
-                        <li>{{this}}</li>
-                        {{/each}}
-                    </ul>
-                    <a href="#contact" class="service-link">{{../services.order}} <i class="fa-solid fa-arrow-right"></i></a>
+
+                <h3 class="service-card-title">{{this.title}}</h3>
+                <p class="service-card-summary">{{this.summary}}</p>
+
+                <ul class="service-items-list">
+                    {{#each this.list}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+
+                <div class="service-docs-hint">
+                    <span class="docs-hint-label"><i class="fa-regular fa-folder-open"></i> {{../services.docsLabel}}</span>
+                    <p>{{this.docsHint}}</p>
                 </div>
-            </div>
+
+                <div class="service-card-actions">
+                    <a href="#contact" class="btn btn-primary btn-sm" data-select-service="{{this.key}}">
+                        {{../services.bookService}}
+                    </a>
+                    <a href="#quiz" class="btn btn-ghost btn-sm" data-quiz-service="{{this.key}}">
+                        <span>{{../services.checkDocs}}</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
             {{/each}}
         </div>
     </div>

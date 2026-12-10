@@ -1,22 +1,47 @@
 <header class="header" id="header">
     <div class="container header-container">
-        <a href="#" class="logo">
+        <a href="#home" class="logo">
             <span class="logo-icon"><i class="fa-solid fa-scale-balanced"></i></span>
-            <span class="logo-text">{{brand}}</span>
+            <span class="logo-copy">
+                <span class="logo-text">{{brand}}</span>
+                <span class="logo-sub">{{brandSub}}</span>
+            </span>
         </a>
+
         <nav class="nav" aria-label="{{nav.label}}">
             <ul class="nav-list">
-                <li><a href="#about" class="nav-link">{{nav.about}}</a></li>
                 <li><a href="#services" class="nav-link">{{nav.services}}</a></li>
-                <li><a href="#advantages" class="nav-link">{{nav.advantages}}</a></li>
+                <li><a href="#process" class="nav-link">{{nav.process}}</a></li>
+                <li><a href="#quiz" class="nav-link">{{nav.quiz}}</a></li>
+                <li><a href="#about" class="nav-link">{{nav.about}}</a></li>
+                <li><a href="#faq" class="nav-link">{{nav.faq}}</a></li>
                 <li><a href="#contact" class="nav-link">{{nav.contact}}</a></li>
             </ul>
+
+            <div class="nav-mobile-footer">
+                <a href="tel:{{site.phoneHref}}" class="mobile-drawer-phone">
+                    <i class="fa-solid fa-phone"></i> {{site.phone}}
+                </a>
+                <div class="mobile-drawer-messengers">
+                    <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" class="messenger-pill messenger-tg">
+                        <i class="fa-brands fa-telegram"></i> Telegram
+                    </a>
+                    <a href="{{site.messengers.viber}}" class="messenger-pill messenger-vb">
+                        <i class="fa-brands fa-viber"></i> Viber
+                    </a>
+                </div>
+                <a href="#contact" class="btn btn-primary btn-block mobile-drawer-cta">{{nav.book}}</a>
+            </div>
         </nav>
+
         <div class="header-actions">
             {{> lang-switcher}}
-            <a href="tel:{{site.phoneHref}}" class="phone-link"><i class="fa-solid fa-phone"></i> {{site.phone}}</a>
-            <a href="#contact" class="btn btn-primary">{{nav.book}}</a>
-            <button class="mobile-toggle" aria-label="{{nav.openMenu}}" aria-expanded="false">
+            <a href="tel:{{site.phoneHref}}" class="phone-link">
+                <i class="fa-solid fa-phone"></i>
+                <span>{{site.phone}}</span>
+            </a>
+            <a href="#contact" class="btn btn-primary btn-sm header-book-btn">{{nav.book}}</a>
+            <button class="mobile-toggle" type="button" aria-label="{{nav.openMenu}}" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>

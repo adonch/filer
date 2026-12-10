@@ -1,10 +1,10 @@
-<section class="contact section" id="contact">
+<section class="contact section bg-cashmere" id="contact">
     <div class="container">
         <div class="contact-wrapper">
             <div class="contact-info fade-in-up">
                 <span class="section-subtitle">{{contact.subtitle}}</span>
                 <h2 class="section-title">{{contact.title}}</h2>
-                <p>{{contact.lead}}</p>
+                <p class="contact-lead">{{contact.lead}}</p>
 
                 <div class="contact-details">
                     <div class="contact-item">
@@ -12,6 +12,9 @@
                         <div>
                             <h4>{{contact.addressTitle}}</h4>
                             <p>{{address}}</p>
+                            <a href="{{site.mapDirectionsUrl}}" target="_blank" rel="noopener noreferrer" class="directions-link">
+                                {{contact.directionsBtn}} <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -36,29 +39,49 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="contact-messengers-box">
+                    <span class="contact-messengers-title">{{contact.messengersTitle}}</span>
+                    <div class="contact-messengers-list">
+                        <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" class="messenger-chip messenger-tg">
+                            <i class="fa-brands fa-telegram"></i> Telegram
+                        </a>
+                        <a href="{{site.messengers.viber}}" class="messenger-chip messenger-vb">
+                            <i class="fa-brands fa-viber"></i> Viber
+                        </a>
+                        <a href="{{site.messengers.whatsapp}}" target="_blank" rel="noopener noreferrer" class="messenger-chip messenger-wa">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <div class="contact-form-wrapper fade-in-up delay-2">
+            <div class="contact-form-wrapper fade-in-up delay-1" id="contactFormBox">
                 <form class="contact-form" id="contactForm"
                     data-msg-sending="{{form.sending}}"
                     data-msg-sent="{{form.sent}}"
+                    data-msg-sent-desc="{{form.sentDesc}}"
+                    data-msg-phone-error="{{form.phoneError}}"
                     data-msg-error="{{form.error}}"
                     data-msg-error-short="{{form.errorShort}}">
 
-                    <!-- Honeypot поле проти спам-ботів -->
+                    <!-- Honeypot -->
                     <div class="hp-field" aria-hidden="true">
-                        <label for="formWebsite">Вебсайт (не заповнюйте):</label>
+                        <label for="formWebsite">Website:</label>
                         <input type="text" id="formWebsite" name="website" tabindex="-1" autocomplete="off">
                     </div>
 
-                    <div class="form-group">
-                        <label for="name">{{form.name}} *</label>
-                        <input type="text" id="name" name="name" required placeholder="{{form.namePlaceholder}}">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="name">{{form.name}} *</label>
+                            <input type="text" id="name" name="name" required placeholder="{{form.namePlaceholder}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">{{form.phone}} *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+38 (000) 000-00-00">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="phone">{{form.phone}} *</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="+38 (000) 000-00-00">
-                    </div>
+
                     <div class="form-group">
                         <label for="service">{{form.service}}</label>
                         <select id="service" name="service">
@@ -69,12 +92,24 @@
                             <option value="other">{{form.other}}</option>
                         </select>
                     </div>
+
                     <div class="form-group">
-                        <label for="message">{{form.message}}</label>
-                        <textarea id="message" name="message" rows="4" placeholder="{{form.messagePlaceholder}}"></textarea>
+                        <label>{{form.channelLabel}}</label>
+                        <div class="channel-selector channel-selector-light">
+                            {{#each form.channels}}
+                            <label class="channel-pill">
+                                <input type="radio" name="contactMethod" value="{{this.value}}" {{#if @first}}checked{{/if}}>
+                                <span><i class="{{this.icon}}"></i> {{this.label}}</span>
+                            </label>
+                            {{/each}}
+                        </div>
                     </div>
 
-                    <!-- Згода на обробку персональних даних -->
+                    <div class="form-group">
+                        <label for="message">{{form.message}}</label>
+                        <textarea id="message" name="message" rows="3" placeholder="{{form.messagePlaceholder}}"></textarea>
+                    </div>
+
                     <div class="form-group form-consent">
                         <label for="consent">
                             <input type="checkbox" id="consent" name="consent" required>
@@ -87,6 +122,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-block">{{form.submit}}</button>
+                    <p class="form-trust-note"><i class="fa-solid fa-lock"></i> {{form.trustNote}}</p>
                     <div class="form-status" aria-live="polite"></div>
                 </form>
             </div>

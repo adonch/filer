@@ -8,6 +8,10 @@ export async function handleLeadSubmission(req, res) {
         phone,
         service,
         serviceLabel,
+        contactMethod,
+        clientType,
+        urgency,
+        source,
         message,
         consent,
         website,
@@ -18,7 +22,6 @@ export async function handleLeadSubmission(req, res) {
     // 1. Антиспам-перевірка honeypot поля
     if (website && String(website).trim().length > 0) {
         console.warn('🛡️  Спам-бот відкинуто (honeypot field filled)');
-        // Повертаємо 200, щоб бот не намагався обійти захист
         return res.json({ ok: true });
     }
 
@@ -32,6 +35,10 @@ export async function handleLeadSubmission(req, res) {
     const cleanName = typeof name === 'string' ? name.trim().slice(0, 100) : '';
     const cleanPhone = typeof phone === 'string' ? phone.trim().slice(0, 30) : '';
     const cleanMessage = typeof message === 'string' ? message.trim().slice(0, 2000) : '';
+    const cleanContactMethod = typeof contactMethod === 'string' ? contactMethod.trim().slice(0, 40) : '';
+    const cleanClientType = typeof clientType === 'string' ? clientType.trim().slice(0, 80) : '';
+    const cleanUrgency = typeof urgency === 'string' ? urgency.trim().slice(0, 80) : '';
+    const cleanSource = source === 'quiz' ? 'quiz' : 'contact_form';
 
     if (!cleanName) {
         return res.status(400).json({ ok: false, error: "Будь ласка, вкажіть ваше ім'я" });
@@ -51,9 +58,13 @@ export async function handleLeadSubmission(req, res) {
     try {
         if (!botToken || !chatId) {
             console.log('📬 [Імітація відправки - токен не вказано]:', {
+                source: cleanSource,
                 name: cleanName,
                 phone: cleanPhone,
                 service: serviceLabel || service,
+                contactMethod: cleanContactMethod,
+                clientType: cleanClientType,
+                urgency: cleanUrgency,
                 message: cleanMessage,
                 lang: lang || 'uk',
             });
@@ -68,6 +79,10 @@ export async function handleLeadSubmission(req, res) {
                 phone: cleanPhone,
                 service,
                 serviceLabel,
+                contactMethod: cleanContactMethod,
+                clientType: cleanClientType,
+                urgency: cleanUrgency,
+                source: cleanSource,
                 message: cleanMessage,
                 lang: lang || 'uk',
             },

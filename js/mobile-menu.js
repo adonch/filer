@@ -7,15 +7,17 @@ export function initMobileMenu() {
 
     const setOpen = (open) => {
         nav.classList.toggle('active', open);
+        document.body.style.overflow = open ? 'hidden' : '';
         toggle.setAttribute('aria-expanded', String(open));
-        icon.classList.toggle('fa-xmark', open);
-        icon.classList.toggle('fa-bars', !open);
+        if (icon) {
+            icon.classList.toggle('fa-xmark', open);
+            icon.classList.toggle('fa-bars', !open);
+        }
     };
 
     toggle.addEventListener('click', () => setOpen(!nav.classList.contains('active')));
 
-    // Закрити меню після кліку на посилання
-    document.querySelectorAll('.nav-link').forEach((link) => {
+    nav.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => setOpen(false));
     });
 }

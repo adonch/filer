@@ -32,7 +32,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<!-- Hreflang Tags (Багатомовність для пошукових систем) -->
+<!-- Hreflang Tags -->
 <link rel="alternate" hreflang="uk-UA" href="{{site.siteUrl}}/">
 <link rel="alternate" hreflang="en" href="{{site.siteUrl}}/en/">
 <link rel="alternate" hreflang="ru-UA" href="{{site.siteUrl}}/ru/">
@@ -41,7 +41,7 @@
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
 <!-- FontAwesome for Icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -82,3 +82,7 @@
   "knowsLanguage": ["uk", "en", "ru"]
 }
 </script>
+
+{{#if faqSchemaJson}}
+<script type="application/ld+json">{{{faqSchemaJson}}}</script>
+{{/if}}

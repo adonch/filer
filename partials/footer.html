@@ -1,21 +1,33 @@
 <footer class="footer">
     <div class="container footer-container">
         <div class="footer-col">
-            <a href="#" class="logo footer-logo">
+            <a href="#home" class="logo footer-logo">
                 <span class="logo-icon"><i class="fa-solid fa-scale-balanced"></i></span>
-                <span class="logo-text">{{brand}}</span>
+                <span class="logo-copy">
+                    <span class="logo-text">{{brand}}</span>
+                    <span class="logo-sub">{{brandSub}}</span>
+                </span>
             </a>
             <p class="footer-desc">{{footer.desc}}</p>
+            <div class="footer-messengers">
+                <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="{{site.messengers.viber}}" aria-label="Viber"><i class="fa-brands fa-viber"></i></a>
+                <a href="{{site.messengers.whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
         </div>
+
         <div class="footer-col">
             <h4 class="footer-title">{{footer.navTitle}}</h4>
             <ul class="footer-links">
                 <li><a href="#home">{{footer.home}}</a></li>
-                <li><a href="#about">{{nav.about}}</a></li>
                 <li><a href="#services">{{nav.services}}</a></li>
-                <li><a href="#advantages">{{nav.advantages}}</a></li>
+                <li><a href="#process">{{nav.process}}</a></li>
+                <li><a href="#quiz">{{nav.quiz}}</a></li>
+                <li><a href="#about">{{nav.about}}</a></li>
+                <li><a href="#faq">{{nav.faq}}</a></li>
             </ul>
         </div>
+
         <div class="footer-col">
             <h4 class="footer-title">{{footer.servicesTitle}}</h4>
             <ul class="footer-links">
@@ -24,9 +36,10 @@
                 {{/each}}
             </ul>
         </div>
+
         <div class="footer-col">
             <h4 class="footer-title">{{footer.contactsTitle}}</h4>
-            <p class="footer-contact"><i class="fa-solid fa-location-dot"></i> {{address}}</p>
+            <p class="footer-contact"><i class="fa-solid fa-location-dot"></i> <span>{{address}}</span></p>
             <p class="footer-contact"><i class="fa-solid fa-phone"></i> <a href="tel:{{site.phoneHref}}">{{site.phone}}</a></p>
             <p class="footer-contact"><i class="fa-solid fa-envelope"></i> <a href="mailto:{{site.email}}">{{site.email}}</a></p>
         </div>

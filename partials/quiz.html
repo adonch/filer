@@ -1,0 +1,186 @@
+<section class="quiz-section section" id="quiz">
+    <div class="container">
+        <div class="section-header section-header-light fade-in-up">
+            <span class="section-subtitle">{{quiz.subtitle}}</span>
+            <h2 class="section-title">{{quiz.title}}</h2>
+            <p class="section-lead">{{quiz.lead}}</p>
+        </div>
+
+        <div class="quiz-card fade-in-up delay-1" id="notaryQuiz"
+            data-msg-sending="{{quiz.sending}}"
+            data-msg-error="{{quiz.errorMsg}}"
+            data-step-indicator="{{quiz.stepIndicator}}"
+            data-step-of="{{quiz.stepOf}}">
+
+            <div class="quiz-progress-header">
+                <span class="quiz-step-label" id="quizStepLabel">{{quiz.stepIndicator}} 1 {{quiz.stepOf}}</span>
+                <div class="quiz-progress-track" aria-hidden="true">
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 33.33%"></div>
+                </div>
+            </div>
+
+            <!-- Step 1: Service Selection -->
+            <div class="quiz-step active" data-step="1">
+                <h3 class="quiz-step-title">{{quiz.step1Title}}</h3>
+                <div class="quiz-options-grid">
+                    {{#each services}}
+                    <button type="button" class="quiz-option-btn"
+                        data-quiz-option="{{this.key}}"
+                        data-service-label="{{this.title}}"
+                        data-docs-hint="{{this.docsHint}}">
+                        <span class="quiz-opt-icon"><i class="fa-solid {{this.icon}}"></i></span>
+                        <span class="quiz-opt-copy">
+                            <strong>{{this.title}}</strong>
+                            <small>{{this.badge}}</small>
+                        </span>
+                        <span class="quiz-opt-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                    </button>
+                    {{/each}}
+
+                    <button type="button" class="quiz-option-btn quiz-option-wide"
+                        data-quiz-option="other"
+                        data-service-label="{{quiz.otherTitle}}"
+                        data-docs-hint="{{quiz.otherDocsHint}}">
+                        <span class="quiz-opt-icon"><i class="fa-solid fa-comments"></i></span>
+                        <span class="quiz-opt-copy">
+                            <strong>{{quiz.otherTitle}}</strong>
+                        </span>
+                        <span class="quiz-opt-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Client Type & Urgency -->
+            <div class="quiz-step" data-step="2">
+                <h3 class="quiz-step-title">{{quiz.step2Title}}</h3>
+
+                <div class="quiz-group">
+                    <span class="quiz-group-label">{{quiz.clientTypeLabel}}</span>
+                    <div class="quiz-pills" role="radiogroup" aria-label="{{quiz.clientTypeLabel}}">
+                        {{#each quiz.clientTypes}}
+                        <button type="button" class="quiz-pill {{#if @first}}is-selected{{/if}}"
+                            data-quiz-client="{{this.value}}"
+                            data-quiz-client-label="{{this.label}}">
+                            {{this.label}}
+                        </button>
+                        {{/each}}
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <span class="quiz-group-label">{{quiz.urgencyLabel}}</span>
+                    <div class="quiz-pills" role="radiogroup" aria-label="{{quiz.urgencyLabel}}">
+                        {{#each quiz.urgencies}}
+                        <button type="button" class="quiz-pill {{#if @first}}is-selected{{/if}}"
+                            data-quiz-urgency="{{this.value}}"
+                            data-quiz-urgency-label="{{this.label}}">
+                            {{this.label}}
+                        </button>
+                        {{/each}}
+                    </div>
+                </div>
+
+                <div class="quiz-nav-actions">
+                    <button type="button" class="btn btn-outline btn-sm" data-quiz-prev="1">
+                        <i class="fa-solid fa-arrow-left"></i> {{quiz.back}}
+                    </button>
+                    <button type="button" class="btn btn-primary" data-quiz-next="3">
+                        {{quiz.next}} <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Base Docs Preview + Contact -->
+            <div class="quiz-step" data-step="3">
+                <h3 class="quiz-step-title">{{quiz.step3Title}}</h3>
+
+                <div class="quiz-docs-preview">
+                    <div class="quiz-docs-head">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>{{quiz.previewDocsTitle}} <strong id="quizSelectedServiceTitle"></strong></span>
+                    </div>
+                    <p id="quizDocsPreview">{{quiz.otherDocsHint}}</p>
+                </div>
+
+                <form id="quizForm" class="quiz-form">
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="quizWebsite">Website</label>
+                        <input type="text" id="quizWebsite" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="quiz-group">
+                        <span class="quiz-group-label">{{quiz.channelLabel}}</span>
+                        <div class="channel-selector">
+                            {{#each quiz.channels}}
+                            <label class="channel-pill">
+                                <input type="radio" name="contactMethod" value="{{this.value}}" {{#if @first}}checked{{/if}}>
+                                <span><i class="{{this.icon}}"></i> {{this.label}}</span>
+                            </label>
+                            {{/each}}
+                        </div>
+                    </div>
+
+                    <div class="quiz-inputs-row">
+                        <div class="form-group">
+                            <label for="quizName">{{form.name}} *</label>
+                            <input type="text" id="quizName" name="name" required placeholder="{{form.namePlaceholder}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="quizPhone">{{form.phone}} *</label>
+                            <input type="tel" id="quizPhone" name="phone" required placeholder="+38 (000) 000-00-00">
+                        </div>
+                    </div>
+
+                    <div class="form-group form-consent">
+                        <label for="quizConsent">
+                            <input type="checkbox" id="quizConsent" name="consent" required checked>
+                            <span>{{form.consent}} *</span>
+                        </label>
+                    </div>
+
+                    <div class="quiz-status" id="quizStatus" aria-live="polite"></div>
+
+                    <div class="quiz-nav-actions">
+                        <button type="button" class="btn btn-outline btn-sm" data-quiz-prev="2">
+                            <i class="fa-solid fa-arrow-left"></i> {{quiz.back}}
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="quizSubmitBtn">
+                            {{quiz.submit}} <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 4: Success State -->
+            <div class="quiz-step quiz-success-step" data-step="success">
+                <div class="quiz-success-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3>{{quiz.successTitle}}</h3>
+                <p class="quiz-success-text">{{quiz.successText}}</p>
+
+                <div class="quiz-docs-preview">
+                    <div class="quiz-docs-head">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>{{quiz.previewDocsTitle}} <strong id="quizSuccessServiceTitle"></strong></span>
+                    </div>
+                    <p id="quizSuccessDocs"></p>
+                </div>
+
+                <p class="quiz-photos-prompt">{{quiz.sendPhotosPrompt}}</p>
+
+                <div class="quiz-success-messengers">
+                    <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <i class="fa-brands fa-telegram"></i> Telegram
+                    </a>
+                    <a href="{{site.messengers.viber}}" class="btn btn-outline btn-sm">
+                        <i class="fa-brands fa-viber"></i> Viber
+                    </a>
+                    <button type="button" class="btn btn-ghost btn-sm" id="quizRestartBtn">
+                        <i class="fa-solid fa-rotate-left"></i> {{quiz.restart}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

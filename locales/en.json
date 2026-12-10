@@ -3,95 +3,332 @@
   "ogLocale": "en_US",
   "switchLabel": "EN",
   "brand": "NOTARY",
+  "brandSub": "O. Shchadko",
   "notaryName": "Oksana Shchadko",
+  "notaryStatus": "Private Notary of the Kyiv City Notarial District",
+  "metroHint": "16 Beresteiskyi Ave • near Politekhnichnyi Instytut & Vokzalna",
   "mapQuery": "Нотаріус Київ | Щадко Оксана Іларіївна",
   "meta": {
     "title": "Notary Oksana Shchadko in Kyiv — powers of attorney, inheritance, real estate",
-    "description": "Private notary Oksana Shchadko, Kyiv, 16 Beresteiskyi Ave. Powers of attorney, property purchase agreements, inheritance, certified copies. ⚡️ Fast and confidential ✅ Book online",
+    "description": "Private notary Oksana Shchadko, Kyiv, 16 Beresteiskyi Ave. Powers of attorney, property purchase agreements, inheritance, certified copies. Online document pre-check and appointments without queues.",
     "ogTitle": "Notary Oksana Shchadko in Kyiv — professional notarial services",
     "siteName": "Notary Kyiv"
   },
   "address": "16 Beresteiskyi Ave, Kyiv, 01135, Ukraine",
   "nav": {
     "label": "Main navigation",
-    "about": "About",
     "services": "Services",
+    "process": "Process",
+    "quiz": "Document Check",
+    "about": "About",
     "advantages": "Advantages",
+    "faq": "FAQ",
     "contact": "Contacts",
     "book": "Book a visit",
     "openMenu": "Open menu",
     "langLabel": "Site language"
   },
   "hero": {
-    "subtitle": "Your reliable partner",
-    "titleHtml": "Professional <br><span>notarial services</span>",
-    "description": "We ensure legality, reliability and full confidentiality when you execute your documents. Many years of experience and an individual approach.",
-    "ctaConsult": "Get a consultation",
-    "ctaServices": "Our services"
-  },
-  "advantages": {
-    "subtitle": "Why choose us",
-    "title": "A guarantee of safety and quality",
-    "items": [
-      { "title": "Reliability and Legality", "text": "Full compliance with current legislation. Every document undergoes a thorough legal review." },
-      { "title": "Confidentiality", "text": "Notarial secrecy is our priority. We guarantee the safekeeping of all information entrusted to us." },
-      { "title": "Efficiency", "text": "We value your time. Fast and professional document processing without unnecessary delays." }
+    "subtitle": "Private Notary • Kyiv",
+    "titleHtml": "Notarial services in Kyiv <span>with guaranteed legality</span>",
+    "description": "We review your documents online 15 minutes before your visit, prepare the draft power of attorney or agreement in advance, and welcome you at an exact time with zero queues.",
+    "ctaBook": "Book an appointment",
+    "ctaQuiz": "Check required documents",
+    "ctaQuizMeta": "30 sec",
+    "messengerPrompt": "Or message us directly:",
+    "badgeYearsNum": "25+",
+    "badgeYearsText": "years of dedicated notarial practice",
+    "badgeSpeedTitle": "from 20 minutes",
+    "badgeSpeedText": "standard document processing by appointment",
+    "imageAlt": "Private Notary in Kyiv — Lady Justice sculpture",
+    "trustBar": [
+      { "icon": "fa-landmark", "title": "State Registries", "text": "Full legal verification of deals" },
+      { "icon": "fa-clock", "title": "Zero Queues", "text": "Reserved time slot for you" },
+      { "icon": "fa-paper-plane", "title": "Online Pre-check", "text": "Send photos via messenger" },
+      { "icon": "fa-user-shield", "title": "100% Confidential", "text": "Protected by notarial secrecy" }
     ]
   },
   "services": {
     "subtitle": "Areas of practice",
-    "title": "Our notarial services",
-    "order": "Order a service",
+    "title": "Professional notarial services",
+    "lead": "Choose the service you need — we will clarify the exact list of documents and schedule a convenient time.",
+    "bookService": "Book now",
+    "checkDocs": "Check documents",
+    "docsLabel": "What to bring:",
     "items": [
-      { "title": "Powers of attorney", "list": ["Power of attorney to dispose of property", "Power of attorney to represent interests", "Power of attorney to drive a vehicle", "Power of attorney to manage a bank account", "General power of attorney"] },
-      { "title": "Real estate", "list": ["Apartment/house purchase agreement", "Land plot purchase agreement", "Gift agreement", "Exchange agreement", "Property lease agreement", "Mortgage agreement"] },
-      { "title": "Inheritance", "list": ["Drawing up a will", "Opening an inheritance case", "Issuing a certificate of inheritance rights", "Protection of inherited property", "Inheritance division agreement"] },
-      { "title": "Corporate services", "list": ["Certification of charters (founding documents)", "Certification of founders' meeting minutes", "Corporate rights purchase agreements", "Certification of signatures on bank cards"] },
-      { "title": "Document certification", "list": ["Certification of copies of documents", "Certification of signatures on applications", "Certification of a translator's signature", "Certification of translation accuracy", "Certification of a person's presence at a certain place"] },
-      { "title": "Family matters", "list": ["Prenuptial agreement", "Agreement on division of spousal property", "Child support agreement", "Consent for a child to travel abroad", "Agreement on a child's place of residence"] }
+      {
+        "title": "Powers of attorney",
+        "badge": "from 20 min",
+        "summary": "Prompt notarization of powers of attorney for representation in Ukraine and abroad.",
+        "list": [
+          "Power of attorney to dispose of property",
+          "Power of attorney to represent interests",
+          "Power of attorney to drive a vehicle",
+          "Power of attorney to manage a bank account",
+          "General power of attorney"
+        ],
+        "docsHint": "Passport, Tax ID (RNOKPP) of the principal, representative's passport details, and property docs if applicable."
+      },
+      {
+        "title": "Real estate",
+        "badge": "Full support",
+        "summary": "Comprehensive state registry verification and secure execution of property transactions.",
+        "list": [
+          "Apartment/house purchase agreement",
+          "Land plot purchase agreement",
+          "Gift agreement and exchange agreement",
+          "Property lease agreement",
+          "Mortgage agreement and encumbrance release"
+        ],
+        "docsHint": "Passports and Tax IDs of all parties, title deeds, technical passport, and property valuation report."
+      },
+      {
+        "title": "Inheritance",
+        "badge": "Consultation",
+        "summary": "Delicate and legally accurate execution of inheritance rights and wills without stress.",
+        "list": [
+          "Drawing up and notarizing a will",
+          "Opening an inheritance case",
+          "Issuing a certificate of inheritance rights",
+          "Protection of inherited property",
+          "Inheritance division agreement"
+        ],
+        "docsHint": "Heir's passport and Tax ID, death certificate, proof of kinship, or original will."
+      },
+      {
+        "title": "Corporate services",
+        "badge": "For Business",
+        "summary": "Legal support for companies and entrepreneurs: charters, corporate deals, and minutes.",
+        "list": [
+          "Certification of charters (founding documents)",
+          "Certification of founders' meeting minutes",
+          "Corporate rights purchase agreements",
+          "Certification of signatures on bank cards",
+          "Corporate powers of attorney"
+        ],
+        "docsHint": "Signatory's passport and Tax ID, Unified State Register extract, current charter, and resolution/order."
+      },
+      {
+        "title": "Document certification",
+        "badge": "from 15 min",
+        "summary": "Fast certification of copies, signatures on statements, and certified translations.",
+        "list": [
+          "Certification of copies of documents",
+          "Certification of signatures on applications",
+          "Certification of a translator's signature",
+          "Certification of translation accuracy",
+          "Certification of a person's presence at a place"
+        ],
+        "docsHint": "Passport, Tax ID, and original documents requiring copy or signature certification."
+      },
+      {
+        "title": "Family matters",
+        "badge": "from 25 min",
+        "summary": "Protecting family interests: spousal agreements, child support, and travel consents.",
+        "list": [
+          "Prenuptial agreement",
+          "Agreement on division of spousal property",
+          "Child support agreement",
+          "Consent for a child to travel abroad",
+          "Agreement on a child's place of residence"
+        ],
+        "docsHint": "Passports and Tax IDs of the parties, marriage certificate, or child's birth certificate."
+      }
     ]
   },
+  "process": {
+    "subtitle": "Seamless workflow",
+    "title": "Document execution without queues or repeat visits",
+    "lead": "We complete most of the preparation in advance so your in-office visit takes minimal time.",
+    "steps": [
+      {
+        "title": "Quick request",
+        "text": "Submit a request on the site, complete the 30-second document finder, or message us directly.",
+        "time": "2 min"
+      },
+      {
+        "title": "Online pre-check",
+        "text": "Send photos of your documents via Telegram or Viber — we verify everything and draft the text.",
+        "time": "15 min"
+      },
+      {
+        "title": "Exact time visit",
+        "text": "Arrive at 16 Beresteiskyi Ave at your reserved slot with zero waiting in line.",
+        "time": "no queue"
+      },
+      {
+        "title": "Ready document",
+        "text": "We complete registry checks, sign, and hand over your official notarized document.",
+        "time": "from 20 min"
+      }
+    ],
+    "messengerStripTitle": "Not sure if your documents are complete?",
+    "messengerStripText": "Send photos of your existing documents on Telegram or Viber — we will check them free of charge before you arrive.",
+    "messengerStripBtnTg": "Message on Telegram",
+    "messengerStripBtnVb": "Message on Viber"
+  },
+  "quiz": {
+    "subtitle": "Interactive assistant",
+    "title": "Find out the required documents & fee in 30 seconds",
+    "lead": "Select your service and a couple of details — you will immediately see the base checklist and receive an exact quote.",
+    "stepIndicator": "Step",
+    "stepOf": "of 3",
+    "step1Title": "1. Which notarial service do you need?",
+    "step2Title": "2. Specify applicant type and urgency",
+    "step3Title": "3. Your document checklist & contact channel",
+    "otherTitle": "Other notarial service / Consultation",
+    "otherDocsHint": "Passport and Tax ID (RNOKPP) — we will specify the exact checklist once we clarify your request.",
+    "clientTypeLabel": "Who is applying?",
+    "clientTypes": [
+      { "value": "individual", "label": "Individual" },
+      { "value": "business", "label": "Business / LLC" },
+      { "value": "foreign", "label": "Foreign citizen" }
+    ],
+    "urgencyLabel": "How soon do you need it?",
+    "urgencies": [
+      { "value": "urgent", "label": "Urgent (today–tomorrow)" },
+      { "value": "planned", "label": "Planned this week" },
+      { "value": "consult", "label": "Just checking list & fee" }
+    ],
+    "previewDocsTitle": "Preliminary base documents:",
+    "channelLabel": "Where should we send the exact checklist and estimate?",
+    "channels": [
+      { "value": "telegram", "label": "Telegram", "icon": "fa-brands fa-telegram" },
+      { "value": "viber", "label": "Viber", "icon": "fa-brands fa-viber" },
+      { "value": "whatsapp", "label": "WhatsApp", "icon": "fa-brands fa-whatsapp" },
+      { "value": "call", "label": "Phone call", "icon": "fa-solid fa-phone" }
+    ],
+    "next": "Next",
+    "back": "Back",
+    "submit": "Get exact checklist & quote",
+    "sending": "Sending...",
+    "restart": "Start over",
+    "successTitle": "Request received! Preparing your quote",
+    "successText": "We have received your selections and will contact you via your preferred channel within 15 minutes during business hours.",
+    "sendPhotosPrompt": "Want to speed up your visit? Feel free to send photos of your documents directly on Telegram or Viber.",
+    "errorMsg": "Could not send your request. Please check your inputs or call us directly."
+  },
   "about": {
-    "subtitle": "About us",
-    "title": "We protect your legal security",
-    "imageAlt": "Legal services",
+    "subtitle": "About the notary",
+    "title": "Oksana Shchadko — your trusted legal safeguard",
+    "imageAlt": "Private Notary Oksana Shchadko — legal services in Kyiv",
     "yearsNumber": "25+",
     "yearsHtml": "years of<br>experience",
-    "p1": "We provide a full range of notarial services for individuals and legal entities. Our main goal is to make complex legal procedures simple and clear for you.",
-    "p2": "When you come to us, you can be sure that your documents will be executed in compliance with all legal requirements, and your rights and interests will be reliably protected.",
-    "list": ["Individual approach to every case", "Comfortable office in a convenient location", "Appointments available in advance"]
+    "credentialsTitle": "Private Notary of the Kyiv City Notarial District",
+    "credentialsText": "Full authorized access to all state registries of Ukraine, legal due diligence, and support for complex transactions.",
+    "p1": "We provide a full range of notarial services for individuals and legal entities in Kyiv. Our goal is to make complex legal procedures straightforward, fast, and completely secure.",
+    "p2": "Every document undergoes personal legal review. We align all terms remotely beforehand so that your visit to our comfortable office at 16 Beresteiskyi Ave is quick and effortless.",
+    "list": [
+      "Personal legal review and due diligence on every case",
+      "Online document verification prior to your office visit",
+      "Convenient location in central Kyiv near metro stations",
+      "Appointments at an exact reserved time with no queues"
+    ],
+    "ctaBook": "Schedule a consultation"
+  },
+  "advantages": {
+    "subtitle": "Our standards",
+    "title": "Why clients entrust us with their key documents",
+    "lead": "Combining classical legal precision with attentive modern service and zero unnecessary bureaucracy.",
+    "items": [
+      {
+        "title": "Legality & Precision",
+        "text": "Full compliance with Ukrainian legislation and thorough verification across official state registries before every transaction."
+      },
+      {
+        "title": "Notarial Secrecy",
+        "text": "Strict confidentiality of your personal, financial, and corporate data guaranteed by law and professional ethics."
+      },
+      {
+        "title": "Speed Without Queues",
+        "text": "Reserved time slots with no waiting. Standard powers of attorney and statements are issued from 20 minutes."
+      },
+      {
+        "title": "Online Preparation",
+        "text": "We verify document photos and prepare drafts via messenger in advance so you never have to make a second trip."
+      }
+    ]
+  },
+  "faq": {
+    "subtitle": "Frequently asked questions",
+    "title": "Key answers before your appointment",
+    "lead": "Essential details to help you prepare your documents smoothly on the first try.",
+    "askBoxTitle": "Still have a specific question?",
+    "askBoxText": "Message us or call directly — we will advise on the exact requirements for your situation.",
+    "items": [
+      {
+        "q": "Which documents are mandatory for any appointment?",
+        "a": "For every notarial action, you must bring your original passport (ID card with residence registration extract or booklet passport) and original Ukrainian Tax ID (RNOKPP). Additional documents depend on the specific service."
+      },
+      {
+        "q": "Can I send my documents for review beforehand?",
+        "a": "Yes, and we strongly recommend it. Send clear photos or scans via Telegram or Viber — we will confirm completeness, prepare the draft, and agree on an exact appointment time."
+      },
+      {
+        "q": "How long does it take to execute a power of attorney?",
+        "a": "When details are shared in advance, signing and issuing a standard power of attorney or statement takes around 15–25 minutes. Complex real estate or corporate transactions require 1–2 hours."
+      },
+      {
+        "q": "Do you accept digital documents in the Diia app?",
+        "a": "A digital passport in Diia can be used for identity verification in many cases; however, for certain transactions or if sharing is unavailable, original paper documents are recommended. We confirm this during booking."
+      },
+      {
+        "q": "What is needed for a child's travel consent abroad?",
+        "a": "Original passports and Tax IDs of the parent(s) granting consent, the child's original birth certificate, plus the accompanying person's full name, destination country, and approximate travel dates."
+      },
+      {
+        "q": "Are Saturday or after-hours appointments possible?",
+        "a": "Standard office hours are Monday to Friday, 09:00 to 18:00. Saturday or custom-hour appointments can be arranged by prior agreement."
+      }
+    ]
   },
   "contact": {
     "subtitle": "Get in touch",
-    "title": "Request a consultation",
-    "lead": "Fill in the form and we will contact you shortly to arrange the details of your visit.",
-    "addressTitle": "Address",
+    "title": "Book your convenient time",
+    "lead": "Leave your contact details — we will reach out shortly to confirm the details and list of documents to bring.",
+    "addressTitle": "Office address",
     "phoneTitle": "Phone",
     "emailTitle": "Email",
     "hoursTitle": "Working hours",
-    "hoursHtml": "Mon-Fri: 09:00 - 18:00<br>Sat, Sun: Closed",
-    "mapTitle": "Office location on the map"
+    "hoursHtml": "Mon–Fri: 09:00 – 18:00<br>Sat: by prior appointment • Sun: Closed",
+    "messengersTitle": "Instant contact via messengers",
+    "directionsBtn": "Get directions",
+    "mapTitle": "Notary office location on the map"
   },
   "form": {
     "name": "Your name",
     "namePlaceholder": "John Smith",
     "phone": "Phone number",
+    "phoneError": "Please enter a valid phone number",
     "service": "Service you are interested in",
     "choose": "Choose a service",
-    "other": "Other",
-    "message": "Message (optional)",
-    "messagePlaceholder": "Briefly describe your question...",
+    "other": "Other / Consultation needed",
+    "channelLabel": "Preferred contact method",
+    "channels": [
+      { "value": "call", "label": "Phone call", "icon": "fa-solid fa-phone" },
+      { "value": "telegram", "label": "Telegram", "icon": "fa-brands fa-telegram" },
+      { "value": "viber", "label": "Viber", "icon": "fa-brands fa-viber" },
+      { "value": "whatsapp", "label": "WhatsApp", "icon": "fa-brands fa-whatsapp" }
+    ],
+    "message": "Comment (optional)",
+    "messagePlaceholder": "E.g., need a vehicle power of attorney for tomorrow...",
     "consent": "I agree to the processing of my personal data",
     "privacySummary": "Privacy policy",
     "privacyText": "The data you provide (name, phone, your question) is used solely to contact you regarding a consultation and is not shared with third parties. You may ask us to delete your data using the contacts on this site.",
-    "submit": "Send request",
+    "submit": "Book an appointment",
     "sending": "Sending...",
-    "sent": "Request sent!",
+    "sent": "Request received!",
+    "sentDesc": "Thank you! We will contact you shortly during business hours.",
+    "trustNote": "Confidential. Typical response time is 15 minutes.",
     "errorShort": "Error",
     "error": "Could not send the request. Please try again or call us."
   },
+  "mobileBar": {
+    "call": "Call",
+    "book": "Book"
+  },
   "footer": {
-    "desc": "Professional notarial services. A guarantee of legality and confidentiality of your documents.",
+    "desc": "Private Notary in Kyiv. Guaranteed legality, precision, and confidentiality for your documents.",
     "navTitle": "Navigation",
     "home": "Home",
     "servicesTitle": "Services",

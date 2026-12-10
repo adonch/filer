@@ -10,11 +10,15 @@
 @import './components/accordion.css';
 @import './components/form.css';
 @import './components/lang-switcher.css';
+@import './components/mobile-bar.css';
 
 @import './sections/header.css';
 @import './sections/hero.css';
-@import './sections/advantages.css';
 @import './sections/services.css';
+@import './sections/process.css';
+@import './sections/quiz.css';
 @import './sections/about.css';
+@import './sections/advantages.css';
+@import './sections/faq.css';
 @import './sections/contact.css';
 @import './sections/footer.css';

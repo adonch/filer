@@ -1,15 +1,23 @@
 export function initAccordion() {
-    const cards = document.querySelectorAll('.accordion-card');
+    const items = document.querySelectorAll('.faq-item');
+    if (!items.length) return;
 
-    cards.forEach((card) => {
-        const header = card.querySelector('.accordion-header');
-        header.addEventListener('click', () => {
-            const wasActive = card.classList.contains('active');
+    items.forEach((item) => {
+        const btn = item.querySelector('.faq-question');
+        if (!btn) return;
 
-            cards.forEach((c) => c.classList.remove('active'));
+        btn.addEventListener('click', () => {
+            const wasActive = item.classList.contains('active');
+
+            items.forEach((other) => {
+                other.classList.remove('active');
+                const otherBtn = other.querySelector('.faq-question');
+                if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            });
 
             if (!wasActive) {
-                card.classList.add('active');
+                item.classList.add('active');
+                btn.setAttribute('aria-expanded', 'true');
             }
         });
     });

@@ -1,0 +1,42 @@
+<section class="process section bg-cashmere" id="process">
+    <div class="container">
+        <div class="section-header fade-in-up">
+            <span class="section-subtitle">{{process.subtitle}}</span>
+            <h2 class="section-title">{{process.title}}</h2>
+            <p class="section-lead">{{process.lead}}</p>
+        </div>
+
+        <div class="process-grid">
+            {{#each processSteps}}
+            <div class="process-card fade-in-up {{this.delayClass}}">
+                <div class="process-card-top">
+                    <span class="process-num">{{this.stepNum}}</span>
+                    <span class="process-time-pill">{{this.time}}</span>
+                </div>
+                <h3>{{this.title}}</h3>
+                <p>{{this.text}}</p>
+            </div>
+            {{/each}}
+        </div>
+
+        <div class="process-messenger-strip fade-in-up delay-2">
+            <div class="strip-copy">
+                <div class="strip-icon"><i class="fa-solid fa-file-shield"></i></div>
+                <div>
+                    <h4>{{process.messengerStripTitle}}</h4>
+                    <p>{{process.messengerStripText}}</p>
+                </div>
+            </div>
+            <div class="strip-actions">
+                <a href="{{site.messengers.telegram}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>{{process.messengerStripBtnTg}}</span>
+                </a>
+                <a href="{{site.messengers.viber}}" class="btn btn-outline btn-sm">
+                    <i class="fa-brands fa-viber"></i>
+                    <span>{{process.messengerStripBtnVb}}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

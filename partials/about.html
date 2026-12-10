@@ -6,22 +6,37 @@
                     <source srcset="/assets/about_legal.webp" type="image/webp">
                     <img src="/assets/about_legal.jpg" alt="{{about.imageAlt}}" width="500" height="625" loading="lazy">
                 </picture>
-                <div class="experience-badge">
-                    <span class="number">{{about.yearsNumber}}</span>
-                    <span class="text">{{{about.yearsHtml}}}</span>
-                </div>
+            </div>
+            <div class="experience-badge">
+                <span class="number">{{about.yearsNumber}}</span>
+                <span class="text">{{{about.yearsHtml}}}</span>
             </div>
         </div>
-        <div class="about-content fade-in-up">
+
+        <div class="about-content fade-in-up delay-1">
             <span class="section-subtitle">{{about.subtitle}}</span>
             <h2 class="section-title">{{about.title}}</h2>
+
+            <div class="about-credentials-card">
+                <i class="fa-solid fa-award"></i>
+                <div>
+                    <strong>{{about.credentialsTitle}}</strong>
+                    <p>{{about.credentialsText}}</p>
+                </div>
+            </div>
+
             <p>{{about.p1}}</p>
             <p>{{about.p2}}</p>
+
             <ul class="about-list">
                 {{#each about.list}}
-                <li><i class="fa-solid fa-check"></i> {{this}}</li>
+                <li><i class="fa-solid fa-check"></i> <span>{{this}}</span></li>
                 {{/each}}
             </ul>
+
+            <div class="about-cta">
+                <a href="#contact" class="btn btn-primary">{{about.ctaBook}} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
     </div>
 </section>

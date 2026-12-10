@@ -1,37 +1,44 @@
-/* CSS Variables for theming */
+/* Quiet Luxury CSS Variables */
 :root {
-    --color-primary: #171717; /* Нейтральний темний для контрасту */
-    --color-primary-light: #262626;
-    --color-primary-dark: #0A0A0A;
+    --color-primary: #1B1718;
+    --color-primary-light: #2D2527;
+    --color-primary-dark: #120E0F;
 
-    --color-burgundy: #7A263A; /* Бордовий (Головний) */
-    --color-burgundy-rgb: 122, 38, 58; /* Той самий колір для rgba() */
-    --color-burgundy-hover: #611E2E;
-    --color-burgundy-light: #943248;
+    --color-burgundy: #6E1E32;
+    --color-burgundy-rgb: 110, 30, 50;
+    --color-burgundy-hover: #571525;
+    --color-burgundy-light: #8A2C43;
 
-    --color-accent: #7A263A; /* Акцент (Бордовий) */
-    --color-accent-light: #943248;
-    --color-accent-hover: #611E2E;
+    --color-bronze: #B68D54;
+    --color-bronze-rgb: 182, 141, 84;
+    --color-bronze-light: #D2B07E;
 
-    --color-text: #4A3C40; /* Текст */
-    --color-text-light: #736367;
-    --color-heading: #2C1D21;
+    --color-accent: #6E1E32;
+    --color-accent-light: #B68D54;
+    --color-accent-hover: #571525;
 
-    --color-bg: #FDF9F9; /* Фон (теплий світлий) */
+    --color-text: #4B4043;
+    --color-text-light: #76686C;
+    --color-heading: #1F1518;
+
+    --color-bg: #FAF7F2;
+    --color-bg-cashmere: #F3ECE4;
     --color-bg-alt: #FFFFFF;
-    --color-bg-dark: #2C1D21;
-    --color-border: #E8DDDF; /* Світлий бордюр */
+    --color-bg-dark: #1A1315;
+    --color-border: #E5DCD3;
+    --color-border-strong: #D4C5B6;
 
-    --color-success: #10b981;
+    --color-success: #0F8A5F;
+    --color-error: #B91C1C;
 
-    --font-primary: 'Inter', sans-serif;
-    --font-heading: 'Playfair Display', serif;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Playfair Display', Georgia, serif;
 
     --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    --shadow-sm: 0 1px 2px 0 rgba(var(--color-burgundy-rgb), 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(var(--color-burgundy-rgb), 0.08), 0 2px 4px -1px rgba(var(--color-burgundy-rgb), 0.04);
-    --shadow-lg: 0 10px 15px -3px rgba(var(--color-burgundy-rgb), 0.1), 0 4px 6px -2px rgba(var(--color-burgundy-rgb), 0.05);
+    --shadow-sm: 0 2px 8px rgba(31, 21, 24, 0.04);
+    --shadow-md: 0 10px 25px -5px rgba(31, 21, 24, 0.07), 0 4px 10px -4px rgba(31, 21, 24, 0.03);
+    --shadow-lg: 0 24px 48px -12px rgba(31, 21, 24, 0.12), 0 8px 18px -6px rgba(110, 30, 50, 0.06);
 
-    --border-radius: 8px;
-    --border-radius-lg: 16px;
+    --border-radius: 10px;
+    --border-radius-lg: 18px;
 }
