@@ -23,7 +23,7 @@
             <div class="quiz-step active" data-step="1">
                 <h3 class="quiz-step-title">{{quiz.step1Title}}</h3>
                 <div class="quiz-options-grid">
-                    {{#each services}}
+                    {{#each services.items}}
                     <button type="button" class="quiz-option-btn"
                         data-quiz-option="{{this.key}}"
                         data-service-label="{{this.title}}"

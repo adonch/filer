@@ -35,14 +35,14 @@ function getPageContext(pagePath) {
     });
 
     // Підготовка переваг (додаємо іконки та затримки)
-    const advantages = t.advantages.items.map((item, idx) => ({
+    const advantageItems = t.advantages.items.map((item, idx) => ({
         ...item,
         icon: siteConfig.advantageIcons[idx] || 'fa-shield-halved',
         delayClass: idx === 0 ? '' : `delay-${Math.min(idx, 3)}`,
     }));
 
     // Підготовка послуг (додаємо ключі, іконки та затримки)
-    const services = t.services.items.map((item, idx) => ({
+    const serviceItems = t.services.items.map((item, idx) => ({
         ...item,
         key: siteConfig.serviceKeys[idx] || 'other',
         icon: siteConfig.serviceIcons[idx] || 'fa-file-signature',
@@ -87,8 +87,14 @@ function getPageContext(pagePath) {
         lang,
         canonicalUrl: currentCanonicalUrl,
         availableLangs,
-        advantages,
-        services,
+        advantages: {
+            ...t.advantages,
+            items: advantageItems,
+        },
+        services: {
+            ...t.services,
+            items: serviceItems,
+        },
         processSteps,
         formServiceOptions,
         faqSchemaJson,

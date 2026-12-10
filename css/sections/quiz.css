@@ -25,10 +25,10 @@
 }
 
 .quiz-step-label {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
     color: var(--color-burgundy);
     white-space: nowrap;
 }

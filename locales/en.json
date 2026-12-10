@@ -31,7 +31,7 @@
   "hero": {
     "subtitle": "Private Notary • Kyiv",
     "titleHtml": "Notarial services in Kyiv <span>with guaranteed legality</span>",
-    "description": "We review your documents online 15 minutes before your visit, prepare the draft power of attorney or agreement in advance, and welcome you at an exact time with zero queues.",
+    "description": "We pre-check your documents online ahead of your visit, prepare the draft power of attorney or agreement in advance, and welcome you at an exact time with zero queues or repeat trips.",
     "ctaBook": "Book an appointment",
     "ctaQuiz": "Check required documents",
     "ctaQuizMeta": "30 sec",
@@ -172,7 +172,7 @@
     "title": "Find out the required documents & fee in 30 seconds",
     "lead": "Select your service and a couple of details — you will immediately see the base checklist and receive an exact quote.",
     "stepIndicator": "Step",
-    "stepOf": "of 3",
+    "stepOf": "/ 3",
     "step1Title": "1. Which notarial service do you need?",
     "step2Title": "2. Specify applicant type and urgency",
     "step3Title": "3. Your document checklist & contact channel",

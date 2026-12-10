@@ -7,7 +7,7 @@
         </div>
 
         <div class="services-bento-grid">
-            {{#each services}}
+            {{#each services.items}}
             <article class="service-bento-card fade-in-up {{this.delayClass}}" data-service-card="{{this.key}}">
                 <div class="service-card-top">
                     <div class="service-icon-box">
@@ -26,16 +26,16 @@
                 </ul>
 
                 <div class="service-docs-hint">
-                    <span class="docs-hint-label"><i class="fa-regular fa-folder-open"></i> {{../services.docsLabel}}</span>
+                    <span class="docs-hint-label"><i class="fa-regular fa-folder-open"></i> {{@root.services.docsLabel}}</span>
                     <p>{{this.docsHint}}</p>
                 </div>
 
                 <div class="service-card-actions">
                     <a href="#contact" class="btn btn-primary btn-sm" data-select-service="{{this.key}}">
-                        {{../services.bookService}}
+                        {{@root.services.bookService}}
                     </a>
                     <a href="#quiz" class="btn btn-ghost btn-sm" data-quiz-service="{{this.key}}">
-                        <span>{{../services.checkDocs}}</span>
+                        <span>{{@root.services.checkDocs}}</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
